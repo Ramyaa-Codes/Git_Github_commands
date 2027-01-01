@@ -17,6 +17,7 @@ try:
     client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
     db = client["flask_assignment_db"]       # Database name
     collection = db["user_submissions"]      # Collection name
+    todos_collection = db["todo_items"]
 except Exception as e:
     print(f"Initial MongoDB client setup error: {e}")
 
@@ -82,6 +83,34 @@ def index():
 @app.route("/success", methods=["GET"])
 def success():
     return render_template("success.html")
+
+@app.route('/submittodoitem', methods=['POST'])
+def submit_todo_item():
+    # Supports both HTML form submissions and JSON API requests
+    if request.is_json:
+        data = request.get_json()
+        item_name = data.get('itemName')
+        item_description = data.get('itemDescription')
+    else:
+        item_name = request.form.get('itemName')
+        item_description = request.form.get('itemDescription')
+
+    if not item_name or not item_description:
+        return jsonify({"error": "Both itemName and itemDescription are required"}), 400
+
+    todo_document = {
+        "itemName": item_name,
+        "itemDescription": item_description
+    }
+
+    result = todos_collection.insert_one(todo_document)
+
+    return jsonify({
+        "message": "To-Do item saved successfully!",
+        "id": str(result.inserted_id),
+        "itemName": item_name,
+        "itemDescription": item_description
+    }), 201
 
 
 if __name__ == "__main__":
