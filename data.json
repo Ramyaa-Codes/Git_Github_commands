@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Aarav Sharma",
+    "role": "Backend Developer",
+    "city": "Bengaluru"
+  },
+  {
+    "id": 2,
+    "name": "Priya Nair",
+    "role": "Data Engineer",
+    "city": "Chennai"
+  },
+  {
+    "id": 3,
+    "name": "Rohan Verma",
+    "role": "DevOps Specialist",
+    "city": "Hyderabad"
+  }
+]
